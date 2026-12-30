@@ -12,6 +12,20 @@ export class ContactService {
 
     const contacts: Contact[] = await this.read();
 
+    const contactNameAlreadyExists = contacts.some(contact =>
+      contact.name.trim().toLowerCase() === newContact.name.trim().toLowerCase()
+    );
+    
+    const contactPhoneNumberAlreadyExists = contacts.some(contact =>
+      contact.phone.replace(/\D/g, '') === newContact.phone.replace(/\D/g, '')
+    );
+
+    if (contactNameAlreadyExists) {
+      throw new Error("Já existe um contato com esse nome.");
+    } if (contactPhoneNumberAlreadyExists) {
+      throw new Error("Já existe um contato com número.");
+    }
+
     const id: number = contacts.length > 0 
       ? Math.max(...contacts.map(contact => contact.id)) + 1 
       : 1

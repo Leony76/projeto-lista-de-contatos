@@ -8,8 +8,8 @@ import { ModalType } from '..';
 import { ContactService } from '@/services/contactService';
 import { Contact } from '@/types/contact';
 import { formatPhoneNumber } from '@/utils/formatPhoneNumber';
-import * as ImagePicker from 'expo-image-picker';
 import { pickImage } from '@/utils/pickImage';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 
 type Props = ModalType & {
   onSuccess: () => void;
@@ -20,6 +20,8 @@ const NewContact = ({
   visible,
   onSuccess,
 }:Props): React.JSX.Element => {
+
+  const [error, setError] = useState<string>('');
 
   const [newContact, setNewContact] = useState<Omit<Contact, 'id'>>({
     name         : '',
@@ -36,6 +38,8 @@ const NewContact = ({
       };
 
       await ContactService.create(payload);
+      
+      setError('');
 
       setNewContact({
         name         : '',
@@ -44,13 +48,12 @@ const NewContact = ({
       });
 
       onSuccess();
+      onRequestClose();
     } catch (error: unknown) {  
       if (error instanceof Error) {
-        console.error('Houve um erro ao ao adicionar o contato: ' + error.message);
+        setError(error.message);
       }
-    } finally {
-      onRequestClose();
-    }
+    } 
   };
 
   const noData: boolean = (!newContact.name || newContact.phone.trim().length !== 15);
@@ -153,6 +156,22 @@ const NewContact = ({
                 }}
               />
             </View>
+
+            {error && 
+              <View style={{ 
+                flexDirection: 'row',
+                marginTop: -6,
+                marginBottom: 1,
+              }}>
+                <MaterialIcons 
+                  name="error-outline" 
+                  size={20} 
+                  color="red" 
+                />
+
+                <Text style={{ color: 'red' }}> { error } </Text>
+              </View>
+            }
             
             <Button.Default
               disable={ noData }
