@@ -4,6 +4,8 @@ Aplicação mobile de gerenciamento de contatos desenvolvida com **React Native,
 
 Desenvolvido como atividade avaliativa (AVP1) da disciplina de **Desenvolvimento para Dispositivos Móveis**.
 
+Disponível para navegadores em dispositivos móveis e desktop.
+
 ## ✨ Funcionalidades
 
 ### 👥 Gerenciamento de contatos
