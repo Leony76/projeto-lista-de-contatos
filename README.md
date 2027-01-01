@@ -1,4 +1,4 @@
-# 📱 Projeto Lista de Contatos
+# 📱 O que há na aplicação
 
 Aplicação mobile de gerenciamento de contatos desenvolvida com **React Native, Expo e TypeScript**. O projeto permite cadastrar, visualizar, editar e remover contatos, além de realizar simulações de chamadas telefônicas diretamente pela aplicação.
 
